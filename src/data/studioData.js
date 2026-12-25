@@ -14,7 +14,7 @@ export const STUDIO_INFO = {
 
 export const TRUSTED_BRANDS = [
   { name: 'Yellow Brick', tag: 'ARCHITECTURE' },
-  { name: 'Verve Living', tag: 'INTERIORS' },
+  { name: 'Om Balkrishan', tag: 'FASHION RETAIL' },
   { name: 'Apex Realty', tag: 'REAL ESTATE' },
   { name: 'Gridline', tag: 'COWORKING' },
   { name: 'Meridian', tag: 'HEALTHTECH' },
@@ -238,28 +238,33 @@ export const PROJECTS = [
   },
   {
     number: '02',
-    slug: 'verve-living',
-    title: 'Verve Living',
-    category: 'Interior Design · Digital Marketing',
+    slug: 'om-balkrishan-vastram',
+    title: 'Om Balkrishan Vastram',
+    category: 'Fashion Retail · Web Design & Local SEO',
     filterGroup: 'Digital Marketing',
-    image: '/assets/work-marketing.jpg',
+    image: '/assets/work-obv.png',
+    liveUrl: 'https://ombalkrishanvastram.com/',
     summary:
-      'Full-funnel paid acquisition, local SEO, and landing page optimization scaling qualified design consultations.',
+      'Flagship retail showcase and regional Local SEO engine for a multi-brand men’s & women’s clothing store in Jwalapur, Haridwar.',
     featured: true,
-    client: 'Verve Living',
-    timeline: 'Ongoing Growth Partner',
-    deliverables: ['Google & Meta Paid Campaigns', 'Landing Page CRO', 'Attribution Dashboard'],
+    client: 'Om Balkrishan Vastram (Haridwar)',
+    timeline: '5 Weeks',
+    deliverables: [
+      'Retail Website & Collection Filters',
+      'Local SEO & Regional Area Targeting',
+      'WhatsApp, Call & Google Maps Funnel',
+    ],
     metrics: [
-      { value: '3.6x', label: 'Verified Return on Ad Spend' },
-      { value: '-41%', label: 'Cost Per Qualified Lead' },
-      { value: '220+', label: 'Monthly Consultations' },
+      { value: '4.9★', label: 'Store Rating (500+ Reviews)' },
+      { value: '8', label: 'Uttarakhand Cities & Areas Covered' },
+      { value: '50+', label: 'Branded Fashion Lines Showcased' },
     ],
     challenge:
-      'Verve Living was spending heavily on broad social campaigns that drove traffic without filtering for project budget or geographic serviceability.',
+      'Om Balkrishan Vastram needed to turn local search intent across Haridwar, Jwalapur, Rishikesh, and Roorkee into walk-in store visits and WhatsApp collection inquiries.',
     solution:
-      'We restructured ad accounts around high-intent room and renovation segments, built dedicated visual landing pages with transparent budget qualifiers, and connected CRM pipeline feedback directly into ad bidding.',
+      'Blue Brand Studio structured a high-converting forest-green and gold editorial website featuring filterable collection categories (Women’s, Men’s, Winter Wear), rich LocalBusiness & FAQPage schema markup, regional area landing blocks, and instant Call, WhatsApp, and Google Maps direction CTAs.',
     outcome:
-      'Qualified consultation bookings scaled past 220 per month while cutting wasted ad spend by 41%.',
+      'Positioned the Jwalapur showroom for high-intent regional clothing searches with frictionless mobile store discovery and promotional offer conversion.',
   },
   {
     number: '03',
