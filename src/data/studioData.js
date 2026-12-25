@@ -5,7 +5,7 @@ export const STUDIO_INFO = {
   email: 'hello@bluebrandstudio.com',
   phone: '+91 92593 75877',
   whatsappPhone: '919259375877',
-  instagramUrl: 'https://instagram.com/blue.brand.studio',
+  instagramUrl: 'https://www.instagram.com/blue.brandstudio/',
   linkedinUrl: 'https://linkedin.com',
   locationLines: ['Mohkampur, Dehradun,', 'Uttarakhand, India 248005'],
   hours: 'Mon – Fri · 10:00 – 19:00 IST',
