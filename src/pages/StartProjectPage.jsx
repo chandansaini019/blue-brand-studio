@@ -1,19 +1,14 @@
 import React, { useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
-  CreditCard,
   Globe,
   Lock,
   ShieldCheck,
-  Smartphone,
-  Building2,
   TrendingUp,
-  X,
 } from 'lucide-react';
 import { ONBOARDING_PATHS, STUDIO_INFO } from '../data/studioData';
 import { saveKickoffOrder, saveProjectInquiry } from '../lib/supabase';
@@ -54,10 +49,6 @@ export default function StartProjectPage() {
   });
   const [formError, setFormError] = useState('');
   const [loadingGateway, setLoadingGateway] = useState(false);
-
-  // Preview Razorpay Modal (used automatically when VITE_RAZORPAY_KEY_ID is not yet set)
-  const [showPreviewModal, setShowPreviewModal] = useState(false);
-  const [previewMethod, setPreviewMethod] = useState('upi');
   const [paymentSuccess, setPaymentSuccess] = useState(null);
 
   const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID?.trim() || '';
@@ -97,7 +88,9 @@ export default function StartProjectPage() {
 
     if (!razorpayKey) {
       setLoadingGateway(false);
-      setShowPreviewModal(true);
+      setFormError(
+        'Your inquiry has been saved. To open the live Razorpay payment gateway, add your Razorpay Key ID (rzp_test_... or rzp_live_...) as VITE_RAZORPAY_KEY_ID in .env.'
+      );
       return;
     }
 
@@ -168,41 +161,6 @@ export default function StartProjectPage() {
     });
 
     rzp.open();
-  };
-
-  const handleCompletePreviewPayment = async () => {
-    const fakeId = `pay_demo_${Math.random().toString(36).slice(2, 10).toUpperCase()}`;
-    setLoadingGateway(true);
-    try {
-      await saveKickoffOrder({
-        clientName: client.name,
-        clientEmail: client.email,
-        clientPhone: client.phone,
-        company: client.company,
-        notes: client.notes,
-        servicePath: selectedPath.title,
-        selectedScope: selectedOption,
-        depositAmountInr: selectedPath.depositInr,
-        paymentMethod: previewMethod,
-        paymentStatus: 'test_preview',
-        razorpayPaymentId: fakeId,
-      });
-      setShowPreviewModal(false);
-      setPaymentSuccess({
-        paymentId: fakeId,
-        mode: 'preview',
-        amountLabel: selectedPath.depositLabel,
-        pathTitle: selectedPath.title,
-        scope: selectedOption,
-        clientName: client.name,
-        clientEmail: client.email,
-      });
-    } catch (err) {
-      setFormError(err?.message || 'Failed to save order to Supabase.');
-      setShowPreviewModal(false);
-    } finally {
-      setLoadingGateway(false);
-    }
   };
 
   const whatsappConfirmHref = paymentSuccess
@@ -544,7 +502,7 @@ export default function StartProjectPage() {
                     Secured by Razorpay
                   </span>
                   <span>
-                    {razorpayKey ? 'Gateway Active' : 'Preview Mode (Add Key in .env)'}
+                    {razorpayKey ? 'Razorpay Gateway Ready' : 'Needs VITE_RAZORPAY_KEY_ID'}
                   </span>
                 </div>
               </div>
@@ -552,92 +510,6 @@ export default function StartProjectPage() {
           </form>
         </section>
       )}
-
-      {/* Razorpay Preview Modal rendered into document.body so fixed inset-0 stays centered in viewport */}
-      {showPreviewModal &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Razorpay Checkout Preview"
-            className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          >
-          <div className="bg-white text-black rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-fade-up">
-            {/* Razorpay-themed header */}
-            <div className="bg-accent text-white p-6 flex items-start justify-between">
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/80">
-                  RAZORPAY CHECKOUT · TEST PREVIEW
-                </div>
-                <div className="text-xl font-black mt-1">{STUDIO_INFO.name}</div>
-                <div className="text-xs text-white/80 mt-0.5">
-                  {selectedPath.title} — {selectedOption}
-                </div>
-              </div>
-              <button
-                type="button"
-                aria-label="Close payment modal"
-                onClick={() => setShowPreviewModal(false)}
-                className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/25 transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-5">
-              <div className="flex items-center justify-between bg-[#F4F6FA] px-4 py-3 rounded-xl">
-                <span className="text-xs font-mono uppercase tracking-wider text-black/60">
-                  Amount Payable
-                </span>
-                <span className="text-2xl font-black text-black">
-                  {selectedPath.depositLabel}
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-black/50">
-                  Choose Payment Method
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { id: 'upi', label: 'UPI / QR', Icon: Smartphone },
-                    { id: 'card', label: 'Card', Icon: CreditCard },
-                    { id: 'netbanking', label: 'Netbanking', Icon: Building2 },
-                  ].map(({ id, label, Icon }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setPreviewMethod(id)}
-                      className={`flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl border text-xs font-bold transition-all ${
-                        previewMethod === id
-                          ? 'border-accent bg-accent/5 text-accent'
-                          : 'border-black/15 text-black/70 hover:border-black/35'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 leading-relaxed">
-                <strong>Preview Mode:</strong> Add your real <code>VITE_RAZORPAY_KEY_ID</code> in{' '}
-                <code>.env</code> to launch the live Razorpay Checkout gateway here.
-              </div>
-
-              <button
-                type="button"
-                onClick={handleCompletePreviewPayment}
-                className="w-full rounded-full bg-accent text-white py-3.5 px-6 font-mono text-xs font-bold uppercase tracking-[0.2em] hover:bg-black transition-colors"
-              >
-                Simulate Success &amp; Pay {selectedPath.depositLabel}
-              </button>
-            </div>
-          </div>
-        </div>,
-          document.body
-        )}
     </main>
   );
 }
