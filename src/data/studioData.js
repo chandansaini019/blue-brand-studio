@@ -13,7 +13,7 @@ export const STUDIO_INFO = {
 };
 
 export const TRUSTED_BRANDS = [
-  { name: 'Kinetix', tag: 'EDTECH' },
+  { name: 'Yellow Brick', tag: 'ARCHITECTURE' },
   { name: 'Verve Living', tag: 'INTERIORS' },
   { name: 'Apex Realty', tag: 'REAL ESTATE' },
   { name: 'Gridline', tag: 'COWORKING' },
@@ -208,28 +208,33 @@ export const SERVICES = [
 export const PROJECTS = [
   {
     number: '01',
-    slug: 'kinetix-academy',
-    title: 'Kinetix Academy',
-    category: 'EdTech · Web Design & SEO',
+    slug: 'yellow-brick-architects',
+    title: 'Yellow Brick Architects',
+    category: 'Architecture · Web Design & Razorpay Orders',
     filterGroup: 'Web Design & Dev',
-    image: '/assets/work-web.jpg',
+    image: '/assets/work-yellowbrick.png',
+    liveUrl: 'https://www.yellowbrickarchitects.com/',
     summary:
-      'High-speed learning platform, conversion-focused marketing site, and organic SEO growth engine for an online tech academy.',
+      'Multi-page architecture studio website featuring interactive 2x zoom floor plan & 3D elevation showcases and direct Razorpay design package orders.',
     featured: true,
-    client: 'Kinetix Academy',
-    timeline: '10 Weeks',
-    deliverables: ['Web Design & React Build', 'Technical SEO Architecture', 'Conversion Funnel Redesign'],
+    client: 'Yellow Brick Architects (Dehradun)',
+    timeline: '6 Weeks',
+    deliverables: [
+      'Multi-Page Web Design & Dev',
+      'Interactive 2x Elevation & Plan Zoom',
+      'Direct Razorpay Order & WhatsApp Flow',
+    ],
     metrics: [
-      { value: '+165%', label: 'Organic Signups in 6 Months' },
-      { value: '0.9s', label: 'Page Load Time' },
-      { value: '3.4x', label: 'Trial Booking Rate' },
+      { value: '6', label: 'Custom Studio Pages Shipped' },
+      { value: '2', label: 'Direct Razorpay Order Flows' },
+      { value: '8', label: 'Architecture Services Showcased' },
     ],
     challenge:
-      'Kinetix Academy had strong course completion rates, but their legacy marketing site suffered from slow load times, fragmented navigation, and low organic visibility for high-intent curriculum keywords.',
+      'Yellow Brick Architects needed a digital presence capable of presenting detailed 2D residential floor plans and 3D exterior elevations cleanly while letting homeowners order design packages directly online.',
     solution:
-      'Blue Brand Studio rebuilt their flagship marketing site and curriculum explorer in React with a modular design system, restructured 40+ programmatic course pages for search intent, and streamlined the trial booking flow from five steps down to two.',
+      'Blue Brand Studio crafted a high-contrast dark charcoal and warm sand architecture website featuring a triptych elevation hero, 2x interactive zoom inspection for Ground & First Floor plans, dedicated Razorpay checkout flows for Floor Plan and Elevation Design, and instant WhatsApp consultation.',
     outcome:
-      'Within two quarters of launch, non-branded organic enrollments rose 165% while paid search cost-per-lead dropped by 34% thanks to higher landing page quality scores.',
+      'The live platform turned architectural portfolios into a direct self-serve package and consultation funnel for clients across Dehradun and India.',
   },
   {
     number: '02',

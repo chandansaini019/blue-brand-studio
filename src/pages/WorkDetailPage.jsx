@@ -31,6 +31,17 @@ export default function WorkDetailPage() {
             <p className="mt-5 text-lg text-white/70 max-w-2xl leading-relaxed">
               {project.summary}
             </p>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-accent text-white px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] hover:bg-white hover:text-black transition-all"
+              >
+                <span>Visit Live Website</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
           </div>
 
           <div className="lg:col-span-4 border border-white/10 bg-[#121212] p-6 space-y-4">
