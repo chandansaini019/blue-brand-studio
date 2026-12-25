@@ -15,7 +15,7 @@ export const STUDIO_INFO = {
 export const TRUSTED_BRANDS = [
   { name: 'Yellow Brick', tag: 'ARCHITECTURE' },
   { name: 'Om Balkrishan', tag: 'FASHION RETAIL' },
-  { name: 'Apex Realty', tag: 'REAL ESTATE' },
+  { name: 'Saraca Hotels', tag: 'HOSPITALITY' },
   { name: 'Gridline', tag: 'COWORKING' },
   { name: 'Meridian', tag: 'HEALTHTECH' },
   { name: 'Northstar', tag: 'INFRA' },
@@ -268,28 +268,33 @@ export const PROJECTS = [
   },
   {
     number: '03',
-    slug: 'apex-realty',
-    title: 'Apex Realty',
-    category: 'Real Estate · Brand & Web Experience',
-    filterGroup: 'Brand Identity',
-    image: '/assets/work-brand.jpg',
+    slug: 'saraca-hotels',
+    title: 'Saraca Hotels & Resorts',
+    category: 'Luxury Hospitality · Web & Direct Booking',
+    filterGroup: 'Web Design & Dev',
+    image: '/assets/work-saraca.png',
+    liveUrl: 'https://www.saracahotels.com/',
     summary:
-      'A complete digital transformation and brand identity overhaul redefining luxury commercial property discovery.',
+      'Luxury boutique hotel collection showcase across Lucknow, Jim Corbett, and Goa featuring a multi-property direct booking flow and destination wedding hub.',
     featured: true,
-    client: 'Apex Realty Group',
-    timeline: '12 Weeks',
-    deliverables: ['Brand Identity System', 'Interactive Property Web App', 'Lead Capture & SEO'],
+    client: 'Saraca Hotels & Resorts',
+    timeline: '8 Weeks',
+    deliverables: [
+      'Multi-Property Luxury Web Experience',
+      'Direct Booking & Offer Funnel',
+      'Bandhan Weddings & Dining Showcase',
+    ],
     metrics: [
-      { value: '+92%', label: 'Time on Property Pages' },
-      { value: '4.1x', label: 'Investor Brochure Downloads' },
-      { value: '18', label: 'Active Developments Showcased' },
+      { value: '3', label: 'Boutique Destinations Showcased' },
+      { value: '~100', label: 'Luxury Keys Across India' },
+      { value: '15%+', label: 'Direct Booking Guest Savings' },
     ],
     challenge:
-      'Apex Realty needed a cohesive flagship digital presence worthy of their architectural developments—replacing static PDFs and outdated listing templates.',
+      'Saraca Hotels & Resorts needed one cohesive digital flagship to unite three distinct luxury properties—a 1936 Lucknow heritage bungalow, a 9-acre Corbett jungle sanctuary, and a coastal Portuguese fort in Goa—while driving direct bookings.',
     solution:
-      'We crafted a sharp architectural brand identity anchored in deep slate and cobalt blue, paired with an interactive property showcase featuring instant floorplan filtering and friction-free private viewing requests.',
+      'Blue Brand Studio structured a warm editorial luxury web experience with full-bleed property showcases, a cascading destination-to-hotel booking bar highlighting direct-booking perks, signature culinary highlights, and dedicated Bandhan Weddings inquiry flows.',
     outcome:
-      'Investor and buyer inquiries quadrupled in the first 90 days post-launch, establishing Apex as the digital benchmark in their regional market.',
+      'Unified multi-property discovery, dining, and celebration inquiries into one high-converting direct hospitality showcase.',
   },
   {
     number: '04',
